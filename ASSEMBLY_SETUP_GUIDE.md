@@ -1,386 +1,139 @@
 # 8086 Assembly Language Setup Guide
 
-## VS Code + DOSBox + MASM/TASM
+## VS Code + MASM/TASM + DOSBox
 
-A comprehensive guide to configuring a **free and practical 8086 Assembly Language environment** for **Computer Organization and Assembly Language (COAL)** using Visual Studio Code, DOSBox, and MASM/TASM.
+A practical guide to setting up an 8086 Assembly Language development environment for Computer Organization and Assembly Language (COAL).
 
----
+This guide covers two environments:
 
-## 📌 Prerequisites
+1. Windows (Recommended)
+2. WSL Ubuntu (Optional)
 
-Before starting, make sure you have:
-
-* [Visual Studio Code](https://code.visualstudio.com/) installed.
-* Basic understanding of running commands in **Terminal / Command Prompt**.
-* A working internet connection for downloading the required tools.
+The primary workflow uses VS Code, the MASM/TASM extension, TASM and DOSBox.
 
 ---
 
-# 🛠️ Step 1: Install VS Code Extension
+# 1. Understanding the Required Tools
 
-1. Open **Visual Studio Code**.
+Before installing anything, understand the purpose of each tool.
 
-2. Open the **Extensions** tab using:
+| Tool | Purpose |
+|---|---|
+| Visual Studio Code | Writing and editing Assembly code |
+| MASM/TASM Extension | Assembly language support, assembling, linking and running |
+| TASM | Turbo Assembler, converts `.asm` source code into object code |
+| TLINK | Links object files and creates executable programs |
+| DOSBox | Emulates a DOS environment for running 8086 programs |
 
-   ```text
-   Ctrl + Shift + X
-   ```
+**Important:** DOSBox is not an assembler. Installing DOSBox alone does not allow you to compile Assembly programs.
 
-3. Search for:
-
-   ```text
-   MASM/TASM
-   ```
-
-4. Install the **MASM/TASM** extension developed by **clcxsrolau**.
-
-> **Note:** Make sure you select the correct extension before installing.
+The extension provides built-in DOS assembly workflows. Depending on the selected emulator and assembler, it can use bundled tools or external DOSBox installations.
 
 ---
 
-# ⚙️ Step 2: Environment Configuration
+# 2. Required Downloads
 
-There are two possible setups depending on how you are using VS Code.
+## 2.1 Visual Studio Code
 
-* **Case A:** VS Code is running through **WSL (Ubuntu)**.
-* **Case B:** VS Code is running directly on **Windows**.
+Download:
 
----
+https://code.visualstudio.com/
 
-## 🔹 Case A: Using WSL (Ubuntu)
+Install VS Code using the normal Windows installer.
 
-If you are using VS Code with WSL and you can see:
+## 2.2 DOSBox
 
-```text
-WSL: Ubuntu
-```
+Download from the official DOSBox website:
 
-at the bottom-left corner of VS Code, follow these steps.
+https://www.dosbox.com/download.php?main=1
 
-### 1. Install DOSBox in WSL
+For Windows:
 
-Open the WSL terminal inside VS Code and run:
+1. Open the download page.
+2. Select Windows 0.74-3 Win32 Installer.
+3. Download the installer.
+4. Run the installer.
+5. Follow the installation wizard.
+6. Keep the default installation location.
 
-```bash
-sudo apt update && sudo apt install -y dosbox
-```
+A typical installation location is:
 
-If you are asked for a sudo password, enter your Linux user's password.
+`C:\Program Files (x86)\DOSBox-0.74-3`
 
----
+To verify installation, open DOSBox from the Windows Start menu.
 
-### 2. Verify DOSBox Installation
+At this stage, DOSBox should open and display its DOS prompt.
 
-After installation, run:
+## 2.3 MASM/TASM VS Code Extension
 
-```bash
-dosbox
-```
+Open VS Code.
 
-If DOSBox is installed correctly, a DOSBox window should open.
+Press:
 
-Inside DOSBox, type:
-
-```text
-exit
-```
-
-to close it.
-
----
-
-### 3. Configure the VS Code Extension
-
-Open VS Code Settings:
-
-```text
-Ctrl + ,
-```
+`Ctrl + Shift + X`
 
 Search for:
 
-```text
-masmtasm.dosbox.path
-```
+`MASM/TASM`
 
-If you are working inside the WSL environment, make sure the setting is configured for the **Remote [WSL: Ubuntu]** environment.
+Install:
 
-Set the DOSBox command/path according to your installation. For example:
+**Basic Support for MASM/TASM**
 
-```text
-dosbox
-```
+Publisher: `xsro`
 
----
+Official Marketplace:
 
-# 🔹 Case B: Using VS Code Directly on Windows
+https://marketplace.visualstudio.com/items?itemName=xsro.masm-tasm
 
-If you are **not using WSL**, and VS Code is running normally on Windows, follow this setup.
+Official GitHub repository:
 
-### 1. Install DOSBox on Windows
+https://github.com/dosasm/masm-tasm
 
-Download and install DOSBox for Windows.
+This extension provides:
 
-Use the default installation location if offered, for example:
+- Assembly syntax support
+- Code formatting
+- Basic diagnostics
+- Emulator selection
+- Assembler selection
+- Run ASM Code
+- Debug ASM Code
 
-```text
-C:\Program Files (x86)\DOSBox-0.74-3
-```
-
-> **Note:** The exact installation path may be different depending on the DOSBox version and your installation choices.
+**Important:** Do not assume that installing the extension installs a separate system-wide TASM installation. The extension provides its own DOS assembly workflows and bundled resources.
 
 ---
 
-### 2. Configure MASM/TASM Extension
+# 3. Windows Setup (Recommended)
 
-Open VS Code Settings:
+This is the primary setup for Windows users.
 
-```text
-Ctrl + ,
-```
+## Step 1: Install the Required Software
 
-Search for:
+Make sure these are installed:
 
-```text
-masmtasm
-```
+- Visual Studio Code
+- DOSBox
+- Basic Support for MASM/TASM extension
 
-Under the extension settings, configure:
+You do not need to install Ubuntu or WSL for this workflow.
 
-* **Mode:** DOSBox
-* **Default Assembler:** MASM-v6.11
+## Step 2: Create an Assembly Project
 
-You can also select **TASM** if your course or setup uses Turbo Assembler.
+Create a folder:
 
-> **Important:** The exact available assembler options depend on the MASM/TASM extension and the assembler files installed on your system.
+`Documents/Assembly`
 
----
+Open this folder in VS Code.
 
-# 🧪 Step 3: Create a Test Assembly Program
+Create a file:
 
-Create a new file in VS Code named:
+`test.asm`
+
+Your project structure:
 
 ```text
-test.asm
-```
-
-Paste the following code:
-
-```asm
-.model small
-.stack 100h
-
-.data
-    msg db 'Assembly setup is running successfully!$'
-
-.code
-main proc
-
-    mov ax, @data
-    mov ds, ax
-
-    mov dx, offset msg
-    mov ah, 09h
-    int 21h
-
-    mov ah, 4Ch
-    int 21h
-
-main endp
-end main
-```
-
----
-
-# ▶️ Step 4: Run the Assembly Program
-
-After saving `test.asm`:
-
-1. Right-click inside the Assembly code.
-
-2. Look for:
-
-   ```text
-   Run ASM code
-   ```
-
-3. Select it.
-
-Depending on the extension configuration, you may also be able to use:
-
-```text
-Shift + F5
-```
-
-If everything is configured correctly, DOSBox should open and execute the program.
-
-You should see:
-
-```text
-Assembly setup is running successfully!
-```
-
----
-
-# 🐛 Step 5: Debug the Assembly Program
-
-If your extension supports debugging, you can use:
-
-```text
-Debug ASM code
-```
-
-This can help you inspect things such as:
-
-* Registers
-* Memory
-* Instructions
-* Program execution
-
-This is particularly useful when learning **8086 Assembly Language** because you can observe how instructions affect registers and memory.
-
----
-
-# 🧠 Understanding the Test Program
-
-The test program demonstrates some basic 8086 Assembly concepts.
-
-### `.model small`
-
-Defines the memory model used by the program.
-
-```asm
-.model small
-```
-
----
-
-### `.stack 100h`
-
-Reserves stack space for the program.
-
-```asm
-.stack 100h
-```
-
-`100h` is hexadecimal for **256 bytes**.
-
----
-
-### `.data`
-
-Starts the data segment.
-
-```asm
-.data
-```
-
-The message is stored here:
-
-```asm
-msg db 'Assembly setup is running successfully!$'
-```
-
-The `$` is important because DOS interrupt `21h` function `09h` uses `$` as the end-of-string marker.
-
----
-
-### `.code`
-
-Starts the code segment:
-
-```asm
-.code
-```
-
----
-
-### Initialize the Data Segment
-
-```asm
-mov ax, @data
-mov ds, ax
-```
-
-These instructions initialize the `DS` register so the program can access variables stored in the data segment.
-
----
-
-### Display the Message
-
-```asm
-mov dx, offset msg
-mov ah, 09h
-int 21h
-```
-
-Here:
-
-* `DX` receives the address of `msg`.
-* `AH = 09h` selects the DOS function for displaying a `$`-terminated string.
-* `int 21h` calls the DOS interrupt.
-
----
-
-### Exit the Program
-
-```asm
-mov ah, 4Ch
-int 21h
-```
-
-`AH = 4Ch` selects the DOS function used to terminate the program.
-
----
-
-# ✅ Expected Output
-
-If the setup is working correctly, DOSBox should display:
-
-```text
-Assembly setup is running successfully!
-```
-
----
-
-# 🔧 Common Problems
-
-## DOSBox Does Not Open
-
-Make sure DOSBox is installed correctly and that the extension is configured to use the correct DOSBox executable/command.
-
----
-
-## `Run ASM code` Is Not Available
-
-Check that:
-
-1. The **MASM/TASM** extension is installed.
-2. Your file has the `.asm` extension.
-3. The extension is configured correctly.
-4. An assembler such as MASM or TASM is available to the extension.
-
----
-
-## Assembly Code Does Not Compile
-
-Check the following:
-
-* Correct assembler is selected.
-* MASM/TASM files are available.
-* Your source code uses syntax supported by the selected assembler.
-* There are no spelling or syntax errors.
-
----
-
-# 📁 Recommended Project Structure
-
-You can organize your Assembly projects like this:
-
-```text
-8086-Assembly/
-│
-├── README.md
+Assembly/
 │
 ├── test.asm
 │
@@ -391,49 +144,478 @@ You can organize your Assembly projects like this:
 │   └── division.asm
 │
 └── practice/
+    ├── conditions.asm
     ├── loops.asm
     ├── arrays.asm
     └── strings.asm
 ```
 
----
+## Step 3: Configure the MASM/TASM Extension
 
-# 🎯 Final Checklist
+Open VS Code.
 
-Before starting your COAL Assembly programming, make sure:
+1. Open Extensions.
+2. Confirm that Basic Support for MASM/TASM is installed.
+3. Open an `.asm` file.
+4. Check the extension's status bar controls.
+5. Select the appropriate emulator and assembler.
 
-* [ ] VS Code is installed.
-* [ ] MASM/TASM extension is installed.
-* [ ] DOSBox is installed.
-* [ ] MASM or TASM is configured.
-* [ ] A `.asm` file can be created.
-* [ ] `Run ASM code` works.
-* [ ] The test program executes successfully.
-* [ ] DOSBox displays the expected message.
+For the traditional COAL workflow, use:
 
----
+- Emulator: DOSBox
+- Assembler: TASM
 
-## 🚀 You're Ready!
+The extension also documents a MASM + js-dos workflow.
 
-If the test program displays:
+The available choices depend on the installed extension version.
 
-```text
-Assembly setup is running successfully!
+**Note:** You do not need to manually create a TASM directory or download random TASM executables before testing the extension's built-in workflow.
+
+## Step 4: Create a Test Program
+
+Open `test.asm` and write:
+
+```asm
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+    MSG DB 'Assembly setup is working!$'
+
+.CODE
+MAIN PROC
+
+    MOV AX, @DATA
+    MOV DS, AX
+
+    LEA DX, MSG
+    MOV AH, 09H
+    INT 21H
+
+    MOV AH, 4CH
+    INT 21H
+
+MAIN ENDP
+END MAIN
 ```
 
-then your **8086 Assembly Language environment is ready for COAL programming**.
+Save the file using:
 
-You can now start practicing:
+`Ctrl + S`
 
-* Registers
-* MOV instruction
-* ADD / SUB
-* MUL / DIV
-* Loops
-* Conditional jumps
-* Arrays
-* Strings
-* Procedures
-* DOS interrupts
-* Memory addressing
-* Stack operations
+## Step 5: Run the Assembly Program
+
+Do not use the normal C++ Play button for this workflow.
+
+Instead:
+
+1. Open `test.asm`.
+2. Right-click inside the code editor.
+3. Select `Open Emulator` if you want to open the DOS environment first.
+4. Right-click again.
+5. Select `Run ASM Code`.
+
+The extension performs the required assemble, link and execution steps.
+
+Expected output:
+
+```text
+Assembly setup is working!
+```
+
+## Step 6: Debugging
+
+To debug an Assembly program:
+
+1. Open the `.asm` file.
+2. Right-click inside the editor.
+3. Select `Debug ASM Code`.
+
+The extension provides a debugging workflow for supported DOS assembly programs.
+
+---
+
+# 4. Understanding the Normal VS Code Play Button
+
+The normal VS Code Play button does not automatically know how to compile `.asm` files.
+
+C++ works because its compiler and execution tasks are configured separately.
+
+Assembly requires its own assembler, linker and emulator workflow.
+
+For this extension, the documented way to execute programs is:
+
+`Right-click → Run ASM Code`
+
+You can also configure custom VS Code tasks later if you want a keyboard shortcut or a custom build command.
+
+Do not assume that pressing the C++ Play button will run Assembly code.
+
+---
+
+# 5. Optional: WSL Ubuntu Setup
+
+This section is for users who want to work inside WSL Ubuntu.
+
+**Important:** Installing DOSBox in WSL is different from installing it in Windows.
+
+A DOSBox installation inside Windows is not automatically the same as a Linux DOSBox installation inside WSL.
+
+## Step 1: Open WSL Ubuntu
+
+Open your Ubuntu terminal.
+
+Update package information:
+
+```bash
+sudo apt update
+```
+
+## Step 2: Install DOSBox
+
+Run:
+
+```bash
+sudo apt install -y dosbox
+```
+
+This installs the Linux version of DOSBox.
+
+## Step 3: Verify Installation
+
+Run:
+
+```bash
+dosbox
+```
+
+If DOSBox opens successfully, the Linux installation is working.
+
+To exit DOSBox:
+
+```text
+exit
+```
+
+**Important:** If DOSBox cannot open a graphical window, your WSL graphical environment needs to be configured.
+
+Windows 11 with WSLg generally provides Linux GUI support. On Windows 10, graphical application support may require a separate X server such as VcXsrv.
+
+Do not continue with the graphical extension workflow until DOSBox can open successfully inside WSL.
+
+## Step 4: Install the VS Code Extension in WSL
+
+Open your WSL project in VS Code.
+
+From the Extensions panel:
+
+1. Search for `Basic Support for MASM/TASM`.
+2. Install or enable it in the WSL Ubuntu environment.
+3. Open an `.asm` file.
+4. Check whether the extension is active in the remote environment.
+
+The extension must be available to the environment in which VS Code runs its extension host.
+
+## Step 5: Create a WSL Assembly Project
+
+In Ubuntu:
+
+```bash
+mkdir -p ~/Assembly/programs
+cd ~/Assembly
+```
+
+Open the folder in VS Code:
+
+```bash
+code .
+```
+
+Create:
+
+`test.asm`
+
+Use the same test program from the Windows section.
+
+## Step 6: Configure the DOSBox Emulator
+
+The extension needs access to a DOSBox executable in the environment where it is running.
+
+For WSL, the executable is normally:
+
+```text
+dosbox
+```
+
+Check its location:
+
+```bash
+which dosbox
+```
+
+Example output:
+
+```text
+/usr/bin/dosbox
+```
+
+If the extension requires an executable path, use the path returned by this command.
+
+Also ensure that the WSL graphical display is working.
+
+## Step 7: Run the Program
+
+Once the extension recognizes the DOSBox executable:
+
+1. Open `test.asm`.
+2. Right-click inside the editor.
+3. Select `Open Emulator` if available.
+4. Select `Run ASM Code`.
+
+The extension should assemble, link and execute the program using its configured DOS assembly workflow.
+
+**WSL limitation:** WSL setup depends on graphical display support and the extension's compatibility with the remote environment. If it does not work, use the Windows-native setup in Section 3. Both environments do not need to be installed simultaneously.
+
+---
+
+# 6. Manually Understanding TASM Commands
+
+The extension can automate the build process, but understanding the manual commands is useful for COAL.
+
+In a DOS environment with TASM and TLINK available:
+
+```dos
+TASM test.asm
+```
+
+This assembles the source file and generates:
+
+```text
+test.obj
+```
+
+Next:
+
+```dos
+TLINK test.obj
+```
+
+This links the object file and generates:
+
+```text
+test.exe
+```
+
+Finally:
+
+```dos
+test.exe
+```
+
+This executes the program.
+
+The complete manual workflow is:
+
+```text
+Source Code (.asm)
+        |
+        v
+     TASM
+        |
+        v
+   Object File (.obj)
+        |
+        v
+     TLINK
+        |
+        v
+ Executable (.exe)
+        |
+        v
+     DOSBox
+        |
+        v
+    Program Output
+```
+
+These commands require TASM and TLINK to be available in the DOS environment. DOSBox alone does not provide them.
+
+---
+
+# 7. Understanding the Test Program
+
+### .MODEL SMALL
+
+Defines the small memory model.
+
+### .STACK 100H
+
+Reserves 256 bytes for the stack.
+
+### .DATA
+
+Defines the data segment.
+
+### MSG DB
+
+Stores the message in memory.
+
+The `$` character marks the end of a string for DOS interrupt 21H function 09H.
+
+### .CODE
+
+Defines the code segment.
+
+### MOV AX, @DATA
+
+Loads the address of the data segment into AX.
+
+### MOV DS, AX
+
+Initializes the data segment register.
+
+### MOV AH, 09H
+
+Selects DOS function 09H to display a string.
+
+### INT 21H
+
+Calls the DOS interrupt.
+
+### MOV AH, 4CH
+
+Selects the DOS function to terminate the program.
+
+---
+
+# 8. Common Problems and Solutions
+
+## Problem 1: Coding Language Not Supported
+
+**Reason:** The normal VS Code Play button does not have an Assembly execution configuration.
+
+**Solution:**
+
+Use:
+
+`Right-click → Run ASM Code`
+
+## Problem 2: DOSBox Does Not Open
+
+Check:
+
+- DOSBox is installed.
+- The executable path is correct.
+- The extension is configured to use DOSBox.
+- The graphical environment is available.
+
+## Problem 3: TASM Command Not Found
+
+**Reason:** DOSBox does not include TASM automatically.
+
+**Solution:**
+
+Check the extension's selected assembler and bundled workflow.
+
+If using manual DOS commands, ensure TASM and TLINK are available in the DOS environment.
+
+## Problem 4: Extension Options Are Missing
+
+Check:
+
+- The extension is enabled.
+- The file extension is `.asm`.
+- The editor is using the `assembly` language mode.
+- The extension is installed in the correct VS Code environment.
+- The installed extension version supports the selected workflow.
+
+## Problem 5: Code Does Not Compile
+
+Check:
+
+- Assembler selection.
+- Correct Assembly syntax.
+- Proper labels and directives.
+- Correct program structure.
+- Whether the code is compatible with the selected assembler.
+
+---
+
+# 9. Recommended Project Structure
+
+For academic practice, use:
+
+```text
+8086-Assembly/
+│
+├── README.md
+│
+├── programs/
+│   ├── addition.asm
+│   ├── subtraction.asm
+│   ├── multiplication.asm
+│   ├── division.asm
+│   └── comparison.asm
+│
+├── conditions/
+│   ├── if_else.asm
+│   ├── conditional_jumps.asm
+│   └── nested_conditions.asm
+│
+├── loops/
+│   ├── basic_loop.asm
+│   ├── nested_loop.asm
+│   └── counter_loop.asm
+│
+├── arrays/
+│   ├── array_input.asm
+│   └── array_sum.asm
+│
+└── practice/
+    ├── test.asm
+    └── larger_number.asm
+```
+
+---
+
+# 10. Final Checklist
+
+## Windows
+
+- [ ] VS Code installed.
+- [ ] DOSBox installed.
+- [ ] MASM/TASM extension installed.
+- [ ] Emulator selected.
+- [ ] Assembler selected.
+- [ ] `.asm` file created.
+- [ ] `Run ASM Code` option available.
+- [ ] Test program executes successfully.
+
+## WSL Ubuntu (Optional)
+
+- [ ] WSL Ubuntu installed.
+- [ ] DOSBox installed using APT.
+- [ ] DOSBox GUI opens successfully.
+- [ ] MASM/TASM extension installed in WSL.
+- [ ] Correct emulator executable configured.
+- [ ] `.asm` file created.
+- [ ] Test program executes successfully.
+
+---
+
+# Useful Resources
+
+1. VS Code: https://code.visualstudio.com/
+2. DOSBox: https://www.dosbox.com/download.php?main=1
+3. MASM/TASM Extension: https://marketplace.visualstudio.com/items?itemName=xsro.masm-tasm
+4. Extension GitHub: https://github.com/dosasm/masm-tasm
+
+---
+
+## Final Recommendation
+
+For regular 8086 Assembly coursework, Windows + VS Code + MASM/TASM extension + DOSBox is the recommended starting point.
+
+Use the extension's `Run ASM Code` command rather than the standard C++ Play button.
+
+Keep WSL as an optional environment for Linux-based development and experimentation.
